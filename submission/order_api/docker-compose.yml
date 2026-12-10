@@ -1,36 +1,48 @@
+# Compose project name; used as a prefix for containers, networks, and volumes
 name: app
 
+# All containers that make up this stack
 services:
+  # ---------- PostgreSQL database ----------
   db:
+    # Use a pre-built Postgres 16 image with the pgvector extension included
     image: pgvector/pgvector:pg16
+    # Values Postgres uses to create the user/database on the first startup
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-    # instead of writing the environment variables directly in the docker-compose.yml file, 
-    # we can use an .env file to keep them separate and more secure. This is especially useful for sensitive information like passwords
-    env_file:
-      - .env 
+      POSTGRES_USER: ${POSTGRES_USER}             # DB username, read from .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}     # DB password, read from .env
+      POSTGRES_DB: ${POSTGRES_DB}                 # database name, read from .env
+    # Keep DB files in a named volume so data survives restarts/recreates
     volumes:
       - orders_data:/var/lib/postgresql/data
+    # Docker runs this check to decide when the DB is ready
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"] # is Postgres accepting connections?
+      interval: 5s  # run the check every 5 seconds
+      timeout: 5s   # allow each check up to 5 seconds
+      retries: 5    # mark unhealthy after 5 failed checks in a row
 
+  # ---------- FastAPI application ----------
   api:
-    build: .          # build from the Dockerfile in this folder
+    # Build the image from the Dockerfile in this directory instead of pulling one
+    build: .
+    # Publishes a port to the host. Format is HOST:CONTAINER
+    # left 8000 - port on local PC (http://localhost:8000)
+    # right 8000 - port inside the container (uvicorn's --port 8000)
     ports:
       - "8000:8000"
+    # Container-specific values; these win over the same keys from env_file
     environment:
+      # "db" is the service name, resolved by Compose's internal network
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      JWT_SECRET: ${JWT_SECRET}
+    # Load app variables (SECRET_KEY, ALGORITHM, etc.) from the root .env
     env_file:
-      - ./app/.env
+      - .env
+    # Do not start the API until the database passes its healthcheck
     depends_on:
       db:
         condition: service_healthy
 
+# Declare the named volume referenced above; Docker manages its storage
 volumes:
   orders_data:
