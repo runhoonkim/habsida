@@ -3,7 +3,7 @@
 **/*.pyc
 .git/
 .gitignore
-.env
+**/.env
 .pytest_cache/
 tests/
 README.md
