@@ -97,14 +97,12 @@ SELECT COUNT(*) FROM documents;
 
 | Table | Before | After |
 |---|---:|---:|
-| users | [Count] | [Count] |
-| products | [Count] | [Count] |
-| orders | [Count] | [Count] |
-| documents | [Count] | [Count] |
+| users | 1,000 | 1,000 |
+| products | 200 | 200 |
+| orders | 30,000 | 30,000 |
+| documents | 30 | 30 |
 
 **Verification result:**
-
-[After comparing the results, describe whether the row counts remained unchanged.]
 
 The PostgreSQL database uses a Docker named volume (`orders_data`) mounted at `/var/lib/postgresql/data`. This allows database files to persist independently of the API container and its Docker image.
 
