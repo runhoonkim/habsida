@@ -1,3 +1,6 @@
+# VS Code
+.vscode/
+
 # Virtual environment
 .venv/
 
