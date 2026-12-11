@@ -69,6 +69,7 @@ The application was updated by modifying the database initialization and seeding
 
 - **create_tables.py:** Used to initialize database tables through SQLAlchemy models.
 - **seed_tables.py:** Updated to load `PASSWORD_HASH` from the `.env` environment configuration instead of hardcoding the hash in the source code.
+- **main.py:** Added a /deployment-check endpoint to verify that a newly deployed version of the API is running. It returns a JSON response containing the deployment status and version identifier (update-1).  
 
 The updated source code was pushed to GitHub and redeployed on AWS using:
 
