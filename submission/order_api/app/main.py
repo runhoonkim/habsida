@@ -668,3 +668,10 @@ def get_product(
             detail="Product not found."
         )
     return product
+
+@app.get("/deployment-check")
+def deployment_check():
+    return {
+        "status": "ok",
+        "deployment": "update-1"
+    }
