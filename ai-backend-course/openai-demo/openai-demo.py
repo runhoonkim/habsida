@@ -15,3 +15,12 @@ response = client.chat.completions.create(
 )
 
 print(response.choices[0].message.content)
+
+response = client.chat.completions.create(
+    model=MODEL,
+    messages=[
+        {"role": "system", "content": "You are a concise assistant for an e-commerce backend. Answer in plain English."},
+        {"role": "user", "content": "Summarize this order: 2x Coffee Mug ($12), 1x Kettle ($45)."},
+    ],
+)
+print(response.choices[0].message.content)
