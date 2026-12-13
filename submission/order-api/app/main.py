@@ -20,6 +20,18 @@ from .schemas import (
     ProductOut,
     OrderCreate, OrderUpdate, OrderStatus, OrderOut
 )
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()  # reads .env and populates os.environ
+
+client = OpenAI()  # OPENAI_API_KEY from the environment
+MODEL = "gpt-4o"
+
+SYSTEM_PROMPT = (
+    "You write short, friendly order summaries for an e-commerce store. "
+    "One or two sentences, plain English, no markdown."
+)
 
 app = FastAPI(title="Orders API")
 # oauth2_scheme extracts the token from an incoming request 
@@ -675,3 +687,31 @@ def deployment_check():
         "status": "ok",
         "deployment": "update-1"
     }
+
+def summarize_order(order: Order, product: Product, customer: User) -> str:
+    """Ask the model to summarize a single order in natural language."""
+    total = order.quantity * float(product.price)
+    user_msg = (
+        f"Order #{order.id} for {customer.full_name}. "
+        f"Items: {order.quantity}x {product.name} (${product.price}). Total: ${total}."
+    )
+
+    response = client.chat.completions.create(
+        model=MODEL,
+        max_tokens=256,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+    )
+    return response.choices[0].message.content
+
+
+@app.get("/orders/{order_id}/summary")
+def order_summary(order_id: int, db: Session = Depends(get_db)):
+    order = db.get(Order, order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Order not found")
+    product = db.get(Product, order.product_id)
+    customer = db.get(User, order.user_id)
+    return {"order_id": order_id, "summary": summarize_order(order, product, customer)}
