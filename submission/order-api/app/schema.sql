@@ -8,8 +8,9 @@
 --   the LLM chapter  fills `documents.embedding` and runs RAG over it (pgvector)
 --
 -- Run this file ONCE to create the structure, then run `seed.sql` to populate it:
---   docker exec -i pg psql -U postgres < schema.sql
---   docker exec -i pg psql -U postgres < seed.sql
+--   docker exec -i app-db-1 psql -U postgres < schema.sql
+--   docker exec -i app-db-1 psql -U postgres < seed.sql
+-- (`app-db-1` is the container name for the `db` service in docker-compose.yml.)
 -- =============================================================================
 
 -- The pgvector extension ships with the pgvector/pgvector image. We need it for
@@ -64,14 +65,11 @@ CREATE TABLE orders (
 -- The embedding stays NULL until an embedding model fills it in the AI chapter.
 -- 1536 matches OpenAI `text-embedding-3-small`, used later in the course.
 -- -----------------------------------------------------------------------------
-CREATE TABLE documents (
-    id         SERIAL       PRIMARY KEY,
-    title      TEXT         NOT NULL,
-    content    TEXT         NOT NULL,
-    source     TEXT,
-    metadata   JSONB        NOT NULL DEFAULT '{}'::jsonb,
-    embedding  VECTOR(1536),
-    created_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+CREATE TABLE IF NOT EXISTS documents (
+    id          SERIAL PRIMARY KEY,
+    content     TEXT        NOT NULL,
+    embedding   vector(1536),          -- the reserved vector column
+    created_at  TIMESTAMPTZ DEFAULT now()
 );
 
 -- -----------------------------------------------------------------------------
