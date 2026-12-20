@@ -3,7 +3,6 @@
 import os
 from dotenv import load_dotenv
 import argparse
-import json
 import random
 
 from datetime import datetime, timedelta, timezone
@@ -83,8 +82,6 @@ DOCUMENTS = [
         "Standard delivery takes 3-5 business days; express "
         "delivery arrives the next business day. You receive "
         "a tracking link by email as soon as your order ships.",
-        "help-center",
-        {"topic": "shipping"}
     ),
     (
         "International shipping",
@@ -92,8 +89,6 @@ DOCUMENTS = [
         "America. International orders may take 7-14 business "
         "days and can be subject to customs duties, which are "
         "the responsibility of the recipient.",
-        "help-center",
-        {"topic": "shipping"}
     ),
     (
         "Return policy",
@@ -101,8 +96,6 @@ DOCUMENTS = [
         "within 30 days of delivery for a full refund. Start a "
         "return from your account's Orders page; we email a "
         "prepaid shipping label once the request is approved.",
-        "help-center",
-        {"topic": "returns"}
     ),
     (
         "Refund timing",
@@ -110,8 +103,6 @@ DOCUMENTS = [
         "5-7 business days after we receive and inspect the "
         "returned item. You will get an email confirmation when "
         "the refund is processed.",
-        "help-center",
-        {"topic": "returns"}
     ),
     (
         "Exchanges",
@@ -119,8 +110,6 @@ DOCUMENTS = [
         "a different size or model, return the original for a "
         "refund and place a new order. This keeps the process "
         "fast and transparent.",
-        "help-center",
-        {"topic": "returns"}
     ),
     (
         "Warranty coverage",
@@ -128,8 +117,6 @@ DOCUMENTS = [
         "manufacturing defects. The warranty does not cover "
         "accidental damage, water damage, or normal wear. Keep "
         "your order confirmation as proof of purchase.",
-        "help-center",
-        {"topic": "warranty"}
     ),
     (
         "Damaged on arrival",
@@ -137,16 +124,12 @@ DOCUMENTS = [
         "48 hours with photos of the product and packaging. "
         "We will send a replacement at no cost or issue a full "
         "refund, whichever you prefer.",
-        "help-center",
-        {"topic": "warranty"}
     ),
     (
         "Accepted payment methods",
         "We accept Visa, Mastercard, American Express, and PayPal. "
         "Payment is captured when your order ships, not when it "
         "is placed. We never store full card numbers on our servers.",
-        "help-center",
-        {"topic": "payments"}
     ),
     (
         "Payment declined",
@@ -154,8 +137,6 @@ DOCUMENTS = [
         "billing address, insufficient funds, or a bank security "
         "hold. Double-check your details and try again, or "
         "contact your bank if the problem persists.",
-        "help-center",
-        {"topic": "payments"}
     ),
     (
         "Creating an account",
@@ -163,8 +144,6 @@ DOCUMENTS = [
         "and verify your email address through the link we send. "
         "An account lets you track orders, save addresses, "
         "and start returns.",
-        "help-center",
-        {"topic": "account"}
     ),
     (
         "Resetting your password",
@@ -172,8 +151,6 @@ DOCUMENTS = [
         "your email. We send a secure reset link valid for "
         "one hour. For your safety, password reset links "
         "can only be used once.",
-        "help-center",
-        {"topic": "account"}
     ),
     (
         "Updating your address",
@@ -181,8 +158,6 @@ DOCUMENTS = [
         "addresses. Changing an address does not affect orders "
         "that have already shipped. The default address is "
         "used to pre-fill checkout.",
-        "help-center",
-        {"topic": "account"}
     ),
     (
         "Order status meanings",
@@ -190,8 +165,6 @@ DOCUMENTS = [
         "charged it. Paid means payment succeeded. Shipped "
         "means it is on the way. Delivered means it arrived. "
         "Cancelled means the order was voided and not charged.",
-        "help-center",
-        {"topic": "orders"}
     ),
     (
         "Cancelling an order",
@@ -199,8 +172,6 @@ DOCUMENTS = [
         "Pending or Paid. Once an order is Shipped it can no "
         "longer be cancelled, but you may return it after "
         "delivery under our return policy.",
-        "help-center",
-        {"topic": "orders"}
     ),
     (
         "Tracking your order",
@@ -208,16 +179,12 @@ DOCUMENTS = [
         "status and tracking link. Tracking information can "
         "take up to 24 hours to appear after an order is "
         "marked Shipped.",
-        "help-center",
-        {"topic": "orders"}
     ),
     (
         "Out-of-stock items",
         "When an item shows zero stock you can join its waitlist "
         "to be emailed when it returns. Popular electronics "
         "are usually restocked within two weeks.",
-        "help-center",
-        {"topic": "catalog"}
     ),
     (
         "Keyboard care guide",
@@ -225,8 +192,6 @@ DOCUMENTS = [
         "compressed air between the keys. Avoid eating over "
         "the keyboard. Most keycaps can be gently removed "
         "and washed with mild soap and dried fully before refitting.",
-        "product-guide",
-        {"category": "Electronics"}
     ),
     (
         "Monitor setup tips",
@@ -234,8 +199,6 @@ DOCUMENTS = [
         "top of the screen at eye level to reduce neck strain. "
         "Lower the brightness to match your room and enable "
         "night mode in the evening for comfort.",
-        "product-guide",
-        {"category": "Electronics"}
     ),
     (
         "Webcam privacy",
@@ -243,8 +206,6 @@ DOCUMENTS = [
         "it closed when the camera is not in use. The indicator "
         "light is hard-wired to the sensor, so it always shows "
         "when the camera is active.",
-        "product-guide",
-        {"category": "Electronics"}
     ),
     (
         "Office chair assembly",
@@ -252,8 +213,6 @@ DOCUMENTS = [
         "cylinder, then the seat and backrest. Hand-tighten "
         "all bolts before fully torquing them. Assembly takes "
         "about 15 minutes with the included tool.",
-        "product-guide",
-        {"category": "Furniture"}
     ),
     (
         "Desk lamp brightness",
@@ -261,8 +220,6 @@ DOCUMENTS = [
         "colour temperatures. Tap the touch panel to cycle "
         "brightness; hold it to switch between warm and cool "
         "light. It remembers your last setting.",
-        "product-guide",
-        {"category": "Office"}
     ),
     (
         "Backpack water resistance",
@@ -270,8 +227,6 @@ DOCUMENTS = [
         "It handles light rain, but in heavy downpours use "
         "the included rain cover. Do not machine wash; "
         "spot-clean with a damp cloth instead.",
-        "product-guide",
-        {"category": "Lifestyle"}
     ),
     (
         "Water bottle cleaning",
@@ -279,8 +234,6 @@ DOCUMENTS = [
         "let it air-dry upside down. The lid is dishwasher-safe "
         "on the top rack. Do not put boiling liquids in an "
         "insulated bottle.",
-        "product-guide",
-        {"category": "Lifestyle"}
     ),
     (
         "Bulk and business orders",
@@ -288,8 +241,6 @@ DOCUMENTS = [
         "for volume pricing and consolidated invoicing. "
         "Business accounts can also request net-30 payment "
         "terms after a credit check.",
-        "help-center",
-        {"topic": "business"}
     ),
     (
         "Gift options",
@@ -297,32 +248,24 @@ DOCUMENTS = [
         "prices on the packing slip and add a short message. "
         "Gift receipts let the recipient return items without "
         "seeing the original price.",
-        "help-center",
-        {"topic": "orders"}
     ),
     (
         "Loyalty points",
         "You earn one point per dollar spent on delivered orders. "
         "Every 100 points is worth a five-dollar discount at "
         "checkout. Points expire 12 months after they are earned.",
-        "help-center",
-        {"topic": "account"}
     ),
     (
         "Privacy of your data",
         "We store only the data needed to fulfil your orders "
         "and never sell it. You can request a copy or deletion "
         "of your personal data at any time from Account > Privacy.",
-        "help-center",
-        {"topic": "privacy"}
     ),
     (
         "Contacting support",
         "Reach support by email at help@example.com or via "
         "live chat from 9am to 6pm on weekdays. Most email "
         "enquiries are answered within one business day.",
-        "help-center",
-        {"topic": "support"}
     ),
     (
         "Price matching",
@@ -330,8 +273,6 @@ DOCUMENTS = [
         "within 14 days of purchase, contact support with a "
         "link and we will refund the difference, subject to "
         "verification.",
-        "help-center",
-        {"topic": "payments"}
     ),
     (
         "Sustainability",
@@ -339,8 +280,6 @@ DOCUMENTS = [
         "to cut emissions. Electronics can be returned at end "
         "of life through our free recycling program; request "
         "a label from support.",
-        "help-center",
-        {"topic": "sustainability"}
     )
 ]
 
@@ -420,12 +359,11 @@ def generate_orders(now):
 def generate_documents():
     documents = []
 
-    for title, content, source, metadata in DOCUMENTS:
+    for title, content in DOCUMENTS:
         documents.append({
-            "title": title,
-            "content": content,
-            "source": source,
-            "metadata": json.dumps(metadata)
+            # The table only stores one text column, so the title becomes a
+            # heading at the top of the content instead of a separate field.
+            "content": f"{title}\n\n{content}"
         })
 
     return documents
@@ -511,18 +449,8 @@ def seed_tables():
     """)
 
     document_stmt = text("""
-        INSERT INTO documents (
-            title,
-            content,
-            source,
-            metadata
-        )
-        VALUES (
-            :title,
-            :content,
-            :source,
-            CAST(:metadata AS JSONB)
-        )
+        INSERT INTO documents (content)
+        VALUES (:content)
     """)
 
     # All operations are inside one transaction.
