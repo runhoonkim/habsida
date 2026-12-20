@@ -61,13 +61,10 @@ TABLE_STATEMENTS = [
 
     """
     CREATE TABLE IF NOT EXISTS documents (
-        id         SERIAL PRIMARY KEY,
-        title      TEXT NOT NULL,
-        content    TEXT NOT NULL,
-        source     TEXT,
-        metadata   JSONB NOT NULL DEFAULT '{}'::jsonb,
-        embedding  VECTOR(1536),
-        created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        id          SERIAL PRIMARY KEY,
+        content     TEXT        NOT NULL,
+        embedding   vector(1536),          -- the reserved vector column
+        created_at  TIMESTAMPTZ DEFAULT now()
     )
     """
 ]
