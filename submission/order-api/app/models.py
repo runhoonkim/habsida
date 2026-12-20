@@ -1,9 +1,8 @@
 from datetime import datetime
 
 from sqlalchemy import (
-    DateTime, ForeignKey, Integer, Numeric, String, Text, func, text
+    DateTime, ForeignKey, Integer, Numeric, String, Text, func
 )
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 from pgvector.sqlalchemy import Vector
 
@@ -68,26 +67,16 @@ class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    title: Mapped[str] = mapped_column(Text, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
-    source: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    # "metadata" is reserved by SQLAlchemy's Declarative API,
-    # so use metadata_ as the Python attribute name.
-    metadata_: Mapped[dict] = mapped_column(
-        "metadata",
-        JSONB,
-        nullable=False,
-        server_default=text("'{}'::jsonb")
-    )
-
+    # The reserved pgvector column. Stays NULL until an embedding model fills it.
     embedding: Mapped[list[float] | None] = mapped_column(
         Vector(1536),
         nullable=True
     )
 
-    created_at: Mapped[datetime] = mapped_column(
+    # Nullable to mirror the DDL: `created_at TIMESTAMPTZ DEFAULT now()`.
+    created_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
-        nullable=False,
         server_default=func.now()
     )
