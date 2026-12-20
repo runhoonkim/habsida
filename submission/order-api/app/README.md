@@ -4,17 +4,17 @@ A FastAPI service for user registration, JWT authentication, and order managemen
 
 ## Setup
 
-1. Load the course database using `schema.sql`, followed by `seed.sql`. The database must contain the `users`, `products`, and `orders` tables.
+1. Load the course database using `schema.sql`, followed by `seed.sql`. The database must contain the `users`, `products`, `orders`, and `documents` tables.
 
-2. Create a virtual environment and install dependencies:
+2. From the project root (the folder containing `app/`), create a virtual environment and install the pinned dependencies:
 
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   python -m pip install "fastapi[standard]" sqlalchemy "psycopg[binary]" python-dotenv "pydantic[email]" "python-jose[cryptography]" "passlib[bcrypt]==1.7.4" "bcrypt==4.0.1" httpx
+   python -m pip install -r app/requirements.txt
    ```
 
-   The Passlib/bcrypt versions match this project's existing hashing setup. If a `requirements.txt` is provided, install it with `python -m pip install -r requirements.txt` instead.
+   The Passlib/bcrypt versions match this project's existing hashing setup. `app/requirements.txt` is also the list the Dockerfile installs (the copy at the project root); it includes `pytest` and `openai`.
 
 3. Create `app/.env` with your local settings. These values are examples only:
 
@@ -22,9 +22,10 @@ A FastAPI service for user registration, JWT authentication, and order managemen
    DATABASE_URL=postgresql+psycopg://example_username:example_password@localhost:5432/store
    SECRET_KEY=replace_with_a_generated_random_secret
    ALGORITHM=HS256
+   OPENAI_API_KEY=sk-...
    ```
 
-   Replace the database name and credentials as needed. Generate a signing secret with:
+   `OPENAI_API_KEY` is required because `app/main.py` creates an `OpenAI()` client at import time. Replace the database name and credentials as needed. Generate a signing secret with:
 
    ```bash
    python -c "import secrets; print(secrets.token_hex(32))"
