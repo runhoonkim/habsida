@@ -4,13 +4,13 @@ import os
 import pytest
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from database import Base, get_db
-from main import app
-from auth import hash_password
-from models import Product, User
+from ..database import Base, get_db
+from ..main import app
+from ..auth import hash_password
+from ..models import Product, User
 
 load_dotenv()  # Load environment variables from .env file
 
@@ -27,6 +27,10 @@ def db_session():
     Fixture to provide a SQLAlchemy session for testing.
     It creates all tables before the test and drops them after.
     """
+    # documents.embedding is a pgvector column, so the extension must exist in
+    # the test database before SQLAlchemy can create the table.
+    with test_engine.begin() as conn:
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(bind=test_engine)
     session = TestSessionLocal()
     yield session
