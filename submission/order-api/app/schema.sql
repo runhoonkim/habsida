@@ -81,6 +81,6 @@ CREATE INDEX idx_orders_status     ON orders(status);
 CREATE INDEX idx_orders_created_at ON orders(created_at);
 CREATE INDEX idx_products_category ON products(category);
 
--- NOTE: the approximate-nearest-neighbour (HNSW) index on documents.embedding
--- is created in the LLM chapter, AFTER the column has been populated with real
--- embeddings. It is intentionally omitted here.
+-- HNSW index for cosine-distance search
+CREATE INDEX idx_documents_embedding_hnsw ON documents
+USING hnsw (embedding vector_cosine_ops);
