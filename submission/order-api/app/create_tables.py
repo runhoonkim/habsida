@@ -63,10 +63,17 @@ TABLE_STATEMENTS = [
     CREATE TABLE IF NOT EXISTS documents (
         id          SERIAL PRIMARY KEY,
         content     TEXT        NOT NULL,
+        source      TEXT,                  -- where the document came from
         embedding   vector(1536),          -- the reserved vector column
         created_at  TIMESTAMPTZ DEFAULT now()
     )
     """
+]
+
+
+# Additive changes for databases whose tables already exist. Safe to re-run.
+ALTER_STATEMENTS = [
+    "ALTER TABLE documents ADD COLUMN IF NOT EXISTS source TEXT",
 ]
 
 
@@ -117,6 +124,10 @@ def create_tables(reset: bool = False):
             conn.execute(text(statement))
 
         print("Tables created successfully.")
+
+        # 3b. Apply additive alterations to tables that already existed
+        for statement in ALTER_STATEMENTS:
+            conn.execute(text(statement))
 
         # 4. Create indexes
         for statement in INDEX_STATEMENTS:
