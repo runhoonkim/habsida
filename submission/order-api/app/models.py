@@ -68,6 +68,7 @@ class Document(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     content: Mapped[str] = mapped_column(Text, nullable=False)
+    source: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     # The reserved pgvector column. Stays NULL until an embedding model fills it.
     embedding: Mapped[list[float] | None] = mapped_column(
