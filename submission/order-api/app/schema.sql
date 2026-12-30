@@ -68,6 +68,7 @@ CREATE TABLE orders (
 CREATE TABLE IF NOT EXISTS documents (
     id          SERIAL PRIMARY KEY,
     content     TEXT        NOT NULL,
+    source      TEXT,                  -- where the document came from (nullable)
     embedding   vector(1536),          -- the reserved vector column
     created_at  TIMESTAMPTZ DEFAULT now()
 );
